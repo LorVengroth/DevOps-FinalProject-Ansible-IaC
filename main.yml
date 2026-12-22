@@ -1,0 +1,23 @@
+---
+- name: Create GCP Infrastructure
+  hosts: controller
+  gather_facts: false
+
+  vars_files:
+    - vars/gcp.yml
+
+  tasks:
+    - name: Create Network
+      ansible.builtin.import_tasks: tasks/network.yml
+
+    - name: Configure Firewall
+      ansible.builtin.import_tasks: tasks/firewall.yml
+
+    - name: Create Machine A
+      ansible.builtin.import_tasks: tasks/machine-a.yml
+
+    - name: Create Machine B
+      ansible.builtin.import_tasks: tasks/machine-b.yml
+
+    - name: Create Machine C
+      ansible.builtin.import_tasks: tasks/machine-c.yml

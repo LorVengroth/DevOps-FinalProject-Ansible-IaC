@@ -1,0 +1,43 @@
+- name: Allow SSH
+  google.cloud.gcp_compute_firewall:
+    name: devops-allow-ssh
+    network: "{{ vpc_network }}"
+
+    allowed:
+      - ip_protocol: tcp
+        ports:
+          - "22"
+
+    source_ranges:
+      - "{{ ssh_source_ip }}"
+
+    source_tags:
+      - devops-server
+
+    target_tags:
+      - devops-server
+
+    project: "{{ gcp_project }}"
+    auth_kind: "{{ gcp_auth_kind }}"
+    state: present
+
+- name: Allow HTTP and HTTPS
+  google.cloud.gcp_compute_firewall:
+    name: devops-allow-web
+    network: "{{ vpc_network }}"
+
+    allowed:
+      - ip_protocol: tcp
+        ports:
+          - "80"
+          - "443"
+
+    source_ranges:
+      - "0.0.0.0/0"
+
+    target_tags:
+      - devops-server
+
+    project: "{{ gcp_project }}"
+    auth_kind: "{{ gcp_auth_kind }}"
+    state: present

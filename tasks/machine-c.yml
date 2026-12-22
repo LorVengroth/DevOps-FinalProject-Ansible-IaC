@@ -1,0 +1,32 @@
+- name: Create Machine C
+  google.cloud.gcp_compute_instance:
+    name: "{{ machine_c_name }}"
+    machine_type: "{{ machine_c_type }}"
+    zone: "{{ gcp_zone }}"
+    project: "{{ gcp_project }}"
+    auth_kind: "{{ gcp_auth_kind }}"
+
+    disks:
+      - auto_delete: true
+        boot: true
+        initialize_params:
+          source_image: "{{ gcp_image }}"
+          disk_size_gb: "{{ machine_c_disk_size }}"
+          disk_type: "{{ gcp_disk_type }}"
+
+    network_interfaces:
+      - network: "{{ vpc_network }}"
+        subnetwork: "{{ vpc_subnet }}"
+        access_configs:
+          - name: External NAT
+            type: ONE_TO_ONE_NAT
+
+    tags:
+      items:
+        - devops-server
+
+    metadata:
+      ssh-keys: "{{ ssh_user }}:{{ ssh_public_key }}"
+      enable-oslogin: "FALSE"
+
+    state: present

@@ -1,0 +1,19 @@
+- name: Create VPC Network
+  google.cloud.gcp_compute_network:
+    name: "{{ gcp_network }}"
+    auto_create_subnetworks: false
+    project: "{{ gcp_project }}"
+    auth_kind: "{{ gcp_auth_kind }}"
+    state: present
+  register: vpc_network
+
+- name: Create Subnet
+  google.cloud.gcp_compute_subnetwork:
+    name: "{{ gcp_subnet }}"
+    region: "{{ gcp_region }}"
+    ip_cidr_range: "{{ gcp_subnet_cidr }}"
+    network: "{{ vpc_network }}"
+    project: "{{ gcp_project }}"
+    auth_kind: "{{ gcp_auth_kind }}"
+    state: present
+  register: vpc_subnet

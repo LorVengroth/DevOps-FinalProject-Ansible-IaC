@@ -1,0 +1,38 @@
+# GCP Configuration
+.cachegcp_project: project-bd277efe-a49e-4d51-95f
+gcp_region: asia-southeast1
+gcp_zone: asia-southeast1-b
+gcp_auth_kind: application
+
+# Custom VPC Network
+gcp_network: devops-vpc
+gcp_subnet: devops-subnet
+gcp_subnet_cidr: "10.0.1.0/24"
+
+# Operating System
+gcp_image: projects/ubuntu-os-cloud/global/images/family/ubuntu-2404-lts-amd64
+
+# Disk Type
+gcp_disk_type: pd-standard
+
+# Machine A
+machine_a_name: machine-a
+machine_a_type: e2-standard-2
+machine_a_disk_size: 60
+
+# Machine B
+machine_b_name: machine-b
+machine_b_type: e2-medium
+machine_b_disk_size: 50
+
+# Machine C
+machine_c_name: machine-c
+machine_c_type: e2-standard-2
+machine_c_disk_size: 60
+
+# Firewall Configuration
+ssh_source_ip: "3.27.48.152/32"
+
+# SSH Configuration
+ssh_user: devops
+ssh_public_key: "{{ lookup('file', '~/.ssh/gcp_devops.pub') }}"

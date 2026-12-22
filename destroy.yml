@@ -1,0 +1,48 @@
+---
+- name: Destroy GCP Infrastructure
+  hosts: controller
+  gather_facts: false
+
+  vars_files:
+    - vars/gcp.yml
+
+  tasks:
+    - name: Delete Machines
+      google.cloud.gcp_compute_instance:
+        name: "{{ item }}"
+        zone: "{{ gcp_zone }}"
+        project: "{{ gcp_project }}"
+        auth_kind: "{{ gcp_auth_kind }}"
+        state: absent
+      loop:
+        - "{{ machine_a_name }}"
+        - "{{ machine_b_name }}"
+        - "{{ machine_c_name }}"
+
+    - name: Delete Firewall Rules
+      google.cloud.gcp_compute_firewall:
+        name: "{{ item }}"
+        project: "{{ gcp_project }}"
+        auth_kind: "{{ gcp_auth_kind }}"
+        state: absent
+      loop:
+        - devops-allow-ssh
+        - devops-allow-web
+
+    - name: Delete Subnet
+      google.cloud.gcp_compute_subnetwork:
+        name: "{{ gcp_subnet }}"
+        region: "{{ gcp_region }}"
+        ip_cidr_range: "{{ gcp_subnet_cidr }}"
+        network:
+          selfLink: "https://www.googleapis.com/compute/v1/projects/{{ gcp_project }}/global/networks/{{ gcp_network }}"
+        project: "{{ gcp_project }}"
+        auth_kind: "{{ gcp_auth_kind }}"
+        state: absent
+
+    - name: Delete VPC Network
+      google.cloud.gcp_compute_network:
+        name: "{{ gcp_network }}"
+        project: "{{ gcp_project }}"
+        auth_kind: "{{ gcp_auth_kind }}"
+        state: absent
