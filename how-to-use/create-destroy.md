@@ -1,4 +1,4 @@
-### To Create Infrastructure 
+### [+] To Create Infrastructure 
 ##### First Change EC2 machine public IP in vars/gcp.yml file
 ```bash
 curl -4 https://checkip.amazonaws.com
@@ -10,20 +10,20 @@ curl -4 https://checkip.amazonaws.com
 ansible-playbook main.yml
 ```
 
-### To Destroy Infrastructure 
+### [+] To Destroy Infrastructure 
 
 ```bash
 ansible-playbook destroy.yml
 ```
 
-### To Stop machine
+### [+] To Stop machine
 
 ```bash
 ansible-playbook stop-machine.yml
 ```
 
 
-### To Start machine
+### [+] To Start machine
 
 ```bash
 ansible-playbook start-machine.yml
