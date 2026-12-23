@@ -1,0 +1,18 @@
+---
+- name: Stop GCP Machines
+  hosts: controller
+  gather_facts: false
+
+  vars_files:
+    - vars/gcp.yml
+
+  tasks:
+    - name: Stop Machine A, B and C
+      ansible.builtin.shell: |
+        gcloud compute instances stop \
+          {{ machine_a_name }} {{ machine_b_name }} {{ machine_c_name }} \
+          --zone={{ gcp_zone }} \
+          --project={{ gcp_project }} \
+          --access-token-file=<(gcloud auth application-default print-access-token)
+      args:
+        executable: /bin/bash

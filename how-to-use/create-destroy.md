@@ -12,8 +12,21 @@ curl -4 https://checkip.amazonaws.com
 ansible-playbook main.yml
 ```
 
-### To Destrou Infrastructure 
+### To Destroy Infrastructure 
 
 ```bash
 ansible-playbook destroy.yml
+```
+
+### To Stop machine
+
+```bash
+ansible-playbook stop-machine.yml
+```
+
+
+### To Start machine
+
+```bash
+ansible-playbook start-machine.yml
 ```
