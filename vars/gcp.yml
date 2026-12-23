@@ -1,5 +1,5 @@
 # GCP Configuration
-.cachegcp_project: project-bd277efe-a49e-4d51-95f
+gcp_project: project-bd277efe-a49e-4d51-95f
 gcp_region: asia-southeast1
 gcp_zone: asia-southeast1-b
 gcp_auth_kind: application
@@ -31,7 +31,7 @@ machine_c_type: e2-standard-2
 machine_c_disk_size: 60
 
 # Firewall Configuration
-ssh_source_ip: "3.27.48.152/32"
+ssh_source_ip: "3.26.232.34/32"
 
 # SSH Configuration
 ssh_user: devops
