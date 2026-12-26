@@ -1,3 +1,4 @@
+---
 - name: Create Machine A
   google.cloud.gcp_compute_instance:
     name: "{{ machine_a_name }}"
@@ -20,6 +21,8 @@
         access_configs:
           - name: External NAT
             type: ONE_TO_ONE_NAT
+            nat_ip: "{{ machine_a_address }}"
+            network_tier: PREMIUM
 
     tags:
       items:
@@ -28,5 +31,5 @@
     metadata:
       ssh-keys: "{{ ssh_user }}:{{ ssh_public_key }}"
       enable-oslogin: "FALSE"
-      
+
     state: present

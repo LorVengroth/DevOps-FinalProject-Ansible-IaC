@@ -31,8 +31,17 @@ machine_c_type: e2-standard-2
 machine_c_disk_size: 60
 
 # Firewall Configuration
-ssh_source_ip: "3.26.232.34/32"
+ssh_source_ip: "54.66.58.163/32"
 
 # SSH Configuration
 ssh_user: devops
 ssh_public_key: "{{ lookup('file', '~/.ssh/gcp_devops.pub') }}"
+
+# Static External IP configuration
+machine_a_ip_name: machine-a-ip
+machine_b_ip_name: machine-b-ip
+machine_c_ip_name: machine-c-ip
+
+machine_a_static_ip: "34.158.36.246"
+machine_b_static_ip: "34.126.110.246"
+machine_c_static_ip: "34.21.158.120"

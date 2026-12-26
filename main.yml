@@ -13,6 +13,9 @@
     - name: Configure Firewall
       ansible.builtin.import_tasks: tasks/firewall.yml
 
+    - name: Reserve Static External IPs
+      ansible.builtin.import_tasks: tasks/static-ip.yml
+
     - name: Create Machine A
       ansible.builtin.import_tasks: tasks/machine-a.yml
 

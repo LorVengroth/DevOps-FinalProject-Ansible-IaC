@@ -1,0 +1,36 @@
+---
+- name: Reserve Static IP for Machine A
+  google.cloud.gcp_compute_address:
+    name: "{{ machine_a_ip_name }}"
+    address: "{{ machine_a_static_ip }}"
+    address_type: EXTERNAL
+    network_tier: PREMIUM
+    region: "{{ gcp_region }}"
+    project: "{{ gcp_project }}"
+    auth_kind: "{{ gcp_auth_kind }}"
+    state: present
+  register: machine_a_address
+
+- name: Reserve Static IP for Machine B
+  google.cloud.gcp_compute_address:
+    name: "{{ machine_b_ip_name }}"
+    address: "{{ machine_b_static_ip }}"
+    address_type: EXTERNAL
+    network_tier: PREMIUM
+    region: "{{ gcp_region }}"
+    project: "{{ gcp_project }}"
+    auth_kind: "{{ gcp_auth_kind }}"
+    state: present
+  register: machine_b_address
+
+- name: Reserve Static IP for Machine C
+  google.cloud.gcp_compute_address:
+    name: "{{ machine_c_ip_name }}"
+    address: "{{ machine_c_static_ip }}"
+    address_type: EXTERNAL
+    network_tier: PREMIUM
+    region: "{{ gcp_region }}"
+    project: "{{ gcp_project }}"
+    auth_kind: "{{ gcp_auth_kind }}"
+    state: present
+  register: machine_c_address

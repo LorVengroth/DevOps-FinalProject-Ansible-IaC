@@ -20,6 +20,8 @@
         access_configs:
           - name: External NAT
             type: ONE_TO_ONE_NAT
+            nat_ip: "{{ machine_b_address }}"
+            network_tier: PREMIUM
 
     tags:
       items:
